@@ -100,13 +100,17 @@ python scripts/train.py --data data/nutritrack/fold1/data.yaml --model yolo11m.p
 python scripts/evaluate.py --weights runs/train/dfrb-full-s42/weights/last.pt --data data/nutritrack/fold1/data.yaml
 ```
 
-**4. Build plant profiles** for the held-out plants, as tables and a trajectory figure.
+**4. Build plant health profiles.** Without `--weights`, this profiles the annotations and needs no trained model. With
+it, profiles from detections are added and compared with the annotations.
 
 ```bash
+python scripts/profile_plants.py
 python scripts/profile_plants.py --weights runs/train/dfrb-full-s42/weights/last.pt --plants P1C2005 P1C2009 P1C2013 P1C2026 P1C2027
 ```
 
-The public subset has a single round, so changes between rounds are skipped until the full dataset is available.
+The output is tables of profiles, changes between rounds, round summaries and agreement, plus a trajectory figure.
+[docs/PROFILING.md](docs/PROFILING.md) has a worked example and shows how to profile your own plants. The public subset
+has a single round, so changes between rounds need the full dataset.
 
 ### Cross-validation and ablations
 

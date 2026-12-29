@@ -15,20 +15,28 @@ PAPER_TEST_PLANTS = [
 
 
 def read_manifest(root: str | Path) -> pd.DataFrame:
-    """Return one row per canopy image. Photographs of the identification tag are left out."""
+    """Return one row per canopy image. Photographs of the identification tag are left out.
+
+    ``manifest.csv`` needs ``plant_id``, ``view``, ``image_path`` and either ``round`` or ``capture_date``.
+    ``label_path`` is optional; without it the result has no ``label`` column.
+    """
     root = Path(root).resolve()
     table = pd.read_csv(root / "manifest.csv", dtype=str)
     table = table[table["view"].isin(CANOPY_VIEWS)].reset_index(drop=True)
-    unknown = set(table["capture_date"]) - set(ROUNDS)
-    if unknown:
-        raise ValueError(f"no scouting round known for {sorted(unknown)}; add the date to ROUNDS")
-    table["round"] = table["capture_date"].map(ROUNDS)
-    for kind in ("image", "label"):
+    if "round" in table:
+        table["round"] = table["round"].astype(int)
+    else:
+        unknown = set(table["capture_date"]) - set(ROUNDS)
+        if unknown:
+            raise ValueError(f"no scouting round known for {sorted(unknown)}; add a round column to manifest.csv")
+        table["round"] = table["capture_date"].map(ROUNDS)
+    kinds = [kind for kind in ("image", "label") if f"{kind}_path" in table]
+    for kind in kinds:
         table[kind] = [root / p for p in table[f"{kind}_path"]]
         missing = [str(p) for p in table[kind] if not p.is_file()]
         if missing:
             raise FileNotFoundError(f"{len(missing)} {kind} file(s) missing, first: {missing[0]}")
-    return table[["plant_id", "round", "view", "image", "label"]]
+    return table[["plant_id", "round", "view", *kinds]]
 
 
 def read_names(root: str | Path) -> dict[int, str]:
