@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dfrb-yolo"
+version = "0.1.0"
+description = "Dual Field Refinement Block for YOLO11m and canopy-weighted plant health profiling"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [
+  { name = "Muhammad Shafay" },
+  { name = "Muhammad Fahad Nasir" },
+  { name = "Naoufel Werghi" },
+  { name = "Yusra Abdulrahman" },
+]
+dependencies = [
+  "torch>=2.0",
+  "torchvision",
+  # 8.4.44, used in the paper, was withdrawn because it could skip pretrained weights.
+  "ultralytics==8.4.45",
+  "numpy",
+  "pandas",
+  "matplotlib",
+  "pyyaml",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff"]
+
+[project.urls]
+Repository = "https://github.com/mshafay5/DFRB-Yolo"
+Dataset = "https://doi.org/10.6084/m9.figshare.35487442"
+
+[tool.setuptools]
+packages = ["dfrb_yolo"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "scripts"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["B905"]

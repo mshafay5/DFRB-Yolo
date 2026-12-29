@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: If you use this code, please cite the paper.
+title: DFRB-YOLO11m
+type: software
+license: AGPL-3.0-only
+repository-code: https://github.com/mshafay5/DFRB-Yolo
+authors: &authors
+  - { given-names: Muhammad, family-names: Shafay }
+  - { given-names: Muhammad Fahad, family-names: Nasir }
+  - { given-names: Naoufel, family-names: Werghi }
+  - { given-names: Yusra, family-names: Abdulrahman }
+preferred-citation:
+  type: unpublished
+  title: A Spatio-temporal Profiling Framework for Longitudinal Tomato Health Tracking via Dual-Field Refinement
+  authors: *authors
+  year: 2026

@@ -1,0 +1,8 @@
+# Copy this file for PlantDoc, FieldPlant or Tomato-Village and fill in your own paths and classes.
+# See docs/DATASETS.md for sources and image counts.
+path: /absolute/path/to/dataset
+train: images/train
+val: images/test # the held-out partition; the paper has no separate validation partition
+names:
+  0: first class
+  1: second class
