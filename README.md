@@ -17,11 +17,12 @@ from one scouting round to the next.
 > **The public dataset is a partial release.** It has 20 plants from the second scouting round. The full NutriTrack
 > dataset will be shared when the study is complete, under the same DOI:
 > [10.6084/m9.figshare.35487442](https://doi.org/10.6084/m9.figshare.35487442).
-
+<!--
 > [!NOTE]
 > This code was written from the method description in the paper. It has not been used to regenerate the reported
 > results, and trained weights are not available yet. Settings the paper does not state are listed in
 > [docs/REPRODUCIBILITY.md](docs/REPRODUCIBILITY.md).
+-->
 
 ## Method
 
