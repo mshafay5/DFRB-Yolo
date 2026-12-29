@@ -152,7 +152,7 @@ tests/                   run with: pip install -e ".[dev]" && pytest
 - Labels and predictions describe visible symptoms. They are not a chemically confirmed nutrient diagnosis.
 - Profiles are shares of visible instances, not of unique leaves: one leaf can appear in more than one view.
 - NutriTrack comes from a single greenhouse site.
-
+<!--
 ## Citation
 
 ```bibtex
@@ -172,6 +172,7 @@ tests/                   run with: pip install -e ".[dev]" && pytest
 }
 ```
 
+
 ## License and acknowledgements
 
 The code is released under [AGPL-3.0](LICENSE), the license of
@@ -181,3 +182,4 @@ through Figshare. The block draws on [RepVGG](https://arxiv.org/abs/2101.03697) 
 
 This research was funded by Khalifa University of Science and Technology under Project ID KU-EXT-8475000026-2025. Images
 were collected at the Silal IO Greenhouses in Al Ain, Abu Dhabi.
+-->
